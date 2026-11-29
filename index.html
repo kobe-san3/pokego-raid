@@ -106,7 +106,7 @@
 
     <div class="subtitle" style="font-size:0.95rem;margin-bottom:8px">非公式！ポケモンツールシリーズ</div>
     <h1>非公式！ポケGOレイド対策</h1>
-    <div class="subtitle" style="display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap"><strong>火力TOP10(フィルター完備)</strong><span style="font-size:0.78rem">Ver.1.1.9</span></div>
+    <div class="subtitle" style="display:flex;justify-content:center;align-items:baseline;gap:10px;flex-wrap:wrap"><strong>火力TOP10(フィルター完備)</strong><span style="font-size:0.78rem">Ver.1.1.10</span></div>
 
     <p class="subtitle">登録レイドボス：<strong id="boss-count">—</strong>件（現在の開催情報ではありません）</p>
     <p class="audit-note" style="margin:10px 0 16px;text-align:center">ボスを選ぶと、火力TOP10を自動表示！</p>
@@ -392,7 +392,7 @@ const pokemonDB = {
     "メガジジーロン": ["ノーマル", "ドラゴン"],
 };
 
-// Ver.1.1.9: 新規メガシンカ2件をボス追加（メガユキメノコ=こおり・ゴースト／メガジジーロン=ノーマル・ドラゴン。
+// Ver.1.1.10: 新規メガシンカ2件をボス追加（メガユキメノコ=こおり・ゴースト／メガジジーロン=ノーマル・ドラゴン。
 // タイプは公式図鑑・LEGENDS Z-A公式データで確認）。両者はPokémon GOのGame Master未収録（2026-11-29時点）のため
 // 種族値・技は未確認として登録せず、火力ランキングは既存仕様どおり「未計算」表示になる。
 // あわせてメガピクシーのボスタイプを誤りの「フェアリー単体」から「フェアリー・ひこう」へ修正（PvPoke gamemaster準拠）。
@@ -1488,7 +1488,7 @@ window.raidDataAudit072=auditDataset072;
 // Ver.0.8.0: 計算データの出典と比較結果を開発用APIで参照。画面は変更しない。
 window.raidPveDataStatus080 = function() {
   return Object.freeze({
-    appVersion: '1.1.9',
+    appVersion: '1.1.10',
     comparisonBasis: 'saved Game Master snapshot',
     archiveDate: '2026-10-14',
     comparisonDate: '2026-10-17',
@@ -1512,7 +1512,7 @@ window.raidReleaseAudit083=function(){
   for(const [id,m] of index)if(!Number.isFinite(m.power)||m.power<0||
     !Number.isFinite(m.durationMs)||m.durationMs<=0||
     !Number.isFinite(m.energyDelta)||!m.type)invalid.push(id);
-  return {version:'1.1.9',createdAt:new Date().toISOString(),
+  return {version:'1.1.10',createdAt:new Date().toISOString(),
     attackerCount:attacks.length,moveCount:index.size,
     duplicateNames:[...new Set(duplicates)],missingMoveGroups:empty,
     invalidMoveIds:invalid,internalMoveConflicts:internalConflicts,
@@ -1601,7 +1601,7 @@ window.raidPveVerification081=function(){
 };
 
 </script>
-<!-- v1.1.9 release candidate: archived PvE inputs; live validation and redistribution rights remain pending. -->
+<!-- v1.1.10 release candidate: archived PvE inputs; live validation and redistribution rights remain pending. -->
 
 <style>
 #audit-panel082{margin:28px auto 12px;max-width:760px;padding:16px;border:1px solid var(--border,#6665);border-radius:12px;color:inherit;background:transparent}
@@ -1676,7 +1676,7 @@ window.raidReleaseReadiness090=function(){
   blockers.push('最新PvE技データの全件照合未完了');
   blockers.push('現在の技習得可否・特殊形態の実装状況の確認未完了');
   blockers.push('外部原データの利用・再配布条件未確認');
-  return {version:'1.1.9',status:'release_candidate_not_public_ready',bossCount:raidBossRecords.length,
+  return {version:'1.1.10',status:'release_candidate_not_public_ready',bossCount:raidBossRecords.length,
     attackerCount:audit.attackerCount,localMoveCount:audit.moveCount,
     internalAudit:{duplicates:audit.duplicateNames.length,missingGroups:audit.missingMoveGroups.length,
       invalidMoves:audit.invalidMoveIds.length,moveConflicts:audit.internalMoveConflicts.length,formIssues:forms.problems.length},
